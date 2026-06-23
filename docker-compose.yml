@@ -1,0 +1,26 @@
+services:
+  backend:
+    image: backend-image
+    build:
+      dockerfile: backend.Dockerfile
+    container_name: openalex-backend
+    ports:
+      - "8000:8000"
+    environment:
+      OPENALEX_API_KEY: ${OPENALEX_API_KEY}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    image: frontend-image
+    build:
+      dockerfile: frontend.Dockerfile
+    container_name: openalex-frontend
+    ports:
+      - "8501:8501"
+    environment:
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
